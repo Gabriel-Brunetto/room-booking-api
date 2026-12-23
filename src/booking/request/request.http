@@ -1,0 +1,10 @@
+POST http://localhost:3000/booking
+Content-Type: application/json
+
+{
+    "roomId": "1",
+    "userId": "1",
+    "startAt": "13:30",
+    "endAt": "14:00",
+    "attendeeCount": 10
+}

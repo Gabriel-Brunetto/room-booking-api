@@ -8,7 +8,7 @@ Content-Type: application/json
 }
 
 ### Find Room By ID
-GET http://localhost:3000/rooms/3
+GET http://localhost:3000/rooms/1
 
 ### Find Room By Capacity
 GET http://localhost:3000/rooms?capacity=10
