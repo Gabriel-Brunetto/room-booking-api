@@ -7,6 +7,7 @@ import { Room } from './entities/room.entity';
 @Module({
   imports: [TypeOrmModule.forFeature([Room])],
   providers: [RoomsService],
-  controllers: [RoomsController]
+  controllers: [RoomsController],
+  exports: [RoomsService],
 })
 export class RoomsModule {}
