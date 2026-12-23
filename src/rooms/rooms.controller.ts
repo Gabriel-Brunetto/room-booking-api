@@ -9,8 +9,8 @@ import {
     Delete
 } from '@nestjs/common';
 import { RoomsService } from './rooms.service';
-import { CreateRoomDTO } from './dtos/create-room.dto';
-import { UpdateRoomDTO } from './dtos/update-room.dto';
+import { CreateRoomDTO } from './dto/create-room.dto';
+import { UpdateRoomDTO } from './dto/update-room.dto';
 
 @Controller('rooms')
 export class RoomsController {

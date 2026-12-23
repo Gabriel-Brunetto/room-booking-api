@@ -1,0 +1,26 @@
+### Create a new user
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "name": "Gabriel Brunetto",
+    "email": "gabibq@yahoo.com.br"
+}
+
+### Find a user with email
+GET http://localhost:3000/users?email=gabibq@yahoo.com.br
+
+### Find a user with ID
+GET http://localhost:3000/users/2
+
+### Update a user with ID
+PATCH http://localhost:3000/users/1
+Content-Type: application/json
+
+{
+    "name": "Gabriel Brunetto",
+    "email": "gabibq@yahoo.com.br"
+}
+
+### Delete a user with ID
+DELETE http://localhost:3000/users/1
