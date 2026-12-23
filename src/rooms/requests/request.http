@@ -1,0 +1,26 @@
+### Create Room
+POST http://localhost:3000/rooms
+Content-Type: application/json
+
+{
+    "name": "Sala A",
+    "capacity": 10
+}
+
+### Find Room By ID
+GET http://localhost:3000/rooms/3
+
+### Find Room By Capacity
+GET http://localhost:3000/rooms?capacity=10
+
+### Update Room
+PATCH  http://localhost:3000/rooms/1
+Content-Type: application/json
+
+{
+    "name": "Sala De Jogos",
+    "capacity": 11
+}
+
+### Delete Room By ID
+DELETE http://localhost:3000/rooms/5
