@@ -58,4 +58,32 @@ export class BookingService {
         const booking = this.repo.create({roomId, userId, startAt, endAt, attendeeCount})
         return this.repo.save(booking)
     }
+
+    async listBookingById( id:string ){
+        const booking = await this.repo.findOne({where:{id}})
+        if(!booking){
+            throw new NotFoundException('Reserva nao encontrada')
+        }
+
+        return booking;
+    }
+
+    async getBookings(){
+        const booking = await this.repo.find()
+        if(!booking.length){
+            throw new NotFoundException('Nenhuma reserva encontrada nesse estabelecimento')
+        }
+
+        return booking;
+    }
+
+    async delete( id:string ){
+        const booking = await this.repo.findOne({where:{id}})
+        if(!booking){
+            throw new NotFoundException('Reserva nao encontrada')
+        }
+
+        this.repo.delete(booking);
+        return `Reserva ${id} deletada com sucesso`
+    }
 }

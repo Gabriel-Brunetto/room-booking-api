@@ -1,4 +1,4 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, Delete } from '@nestjs/common';
 import { BookingService } from './booking.service';
 import { CreateBookingDTO } from './dto/create-booking.dto';
 
@@ -11,5 +11,20 @@ export class BookingController {
     @Post('')
     async createBooking(@Body() body: CreateBookingDTO){
         return this.bookingService.createBooking(body.roomId, body.userId, body.startAt, body.endAt, body.attendeeCount)
+    }
+
+    @Get('/:id')
+    async findBookingById(@Param('id') id:string){
+        return this.bookingService.listBookingById(id)
+    }
+
+    @Get()
+    async getBookings(){
+        return this.bookingService.getBookings()
+    }
+
+    @Delete('/:id')
+    async delete(@Param('id') id:string){
+        return this.bookingService.delete(id)
     }
 }
