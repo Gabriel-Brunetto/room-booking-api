@@ -1,3 +1,4 @@
+### Booking a room
 POST http://localhost:3000/booking
 Content-Type: application/json
 
@@ -8,3 +9,12 @@ Content-Type: application/json
     "endAt": "14:00",
     "attendeeCount": 10
 }
+
+### List a booking using ID
+GET http://localhost:3000/booking/1
+
+### List a booking using ID
+GET http://localhost:3000/booking/
+
+### Delete a booking using ID
+DELETE http://localhost:3000/booking/1
