@@ -86,4 +86,10 @@ export class BookingService {
         this.repo.delete(booking);
         return `Reserva ${id} deletada com sucesso`
     }
+
+    async update( id:string, attrs: Partial<Booking>){
+        const booking = await this.listBookingById(id)
+        Object.assign(booking, attrs)
+        return this.repo.save(booking)
+    }
 }

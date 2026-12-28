@@ -1,6 +1,7 @@
-import { Controller, Post, Body, Get, Param, Delete } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, Delete, Patch } from '@nestjs/common';
 import { BookingService } from './booking.service';
 import { CreateBookingDTO } from './dto/create-booking.dto';
+import { UpdateBookingDTO } from './dto/update-booking-dto';
 
 @Controller('booking')
 export class BookingController {
@@ -26,5 +27,11 @@ export class BookingController {
     @Delete('/:id')
     async delete(@Param('id') id:string){
         return this.bookingService.delete(id)
+    }
+
+    @Patch('/:id')
+    async update(@Param('id') id:string, @Body() body: UpdateBookingDTO){
+        this.bookingService.update(id, body)
+        return `Reserva ${id} alterado com sucesso`
     }
 }
