@@ -11,10 +11,22 @@ Content-Type: application/json
 }
 
 ### List a booking using ID
-GET http://localhost:3000/booking/1
+GET http://localhost:3000/booking/2
 
 ### List a booking using ID
-GET http://localhost:3000/booking/
+GET http://localhost:3000/booking
 
 ### Delete a booking using ID
 DELETE http://localhost:3000/booking/1
+
+### Update booking
+PATCH http://localhost:3000/booking/2
+Content-Type: application/json
+
+{
+    "roomId": "1",
+    "userId": "1",
+    "startAt": "13:30",
+    "endAt": "14:00",
+    "attendeeCount": 12
+}
